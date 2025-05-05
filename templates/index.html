@@ -1,0 +1,115 @@
+
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+  <meta name="generator" content="Hugo 0.72.0">
+
+  <!-- Correct Bootstrap CSS Link -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+      crossorigin="anonymous">
+
+  <!-- Correct Django Static CSS Link -->
+  <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+
+   <title> AI Tools | NLP </title>
+</head>
+
+<body>
+
+
+    <section>
+        <!-- Header part start -->
+    <header>
+            <nav>
+                <div><a href="#" class="brand">SPD</a></div>
+                <ul>
+                    <li><a href="#" class="active">Web App</a></li>
+                    <li><a href="#">Web Api</a></li>
+                </ul>
+            </nav>
+        </header> 
+        <!-- Header part end -->
+
+<!-- Main content part start -->
+<div class="fluid-container content">
+    <div class="row m-auto">
+        <!-- text section area -->
+        <div class ="col-md-6 p-5 m-auto typ-content">
+            <h1>welcome to spd</h1>
+            <h5>[spam message detection]</h5>
+            <p>This is online platform where you can check any text either 
+                it is spam message text or not.
+            </p>
+            <p>Just enter your text into the text area and select algorithm,
+                press check button and wait 
+                while your data proceeds.
+            </p>
+            <p> After processing, you will see the result.</p>
+        </div>
+        <!-- text section end -->
+
+        <!-- form section start -->
+        <div class="col-md-6 p-5 m-auto form-content">
+            <form class="main-form" method ="post" action="/check/">
+
+                 {% csrf_token %}
+
+                <textarea name="rawdata" id="rawdata" placeholder="Enter Your Text Here...."></textarea>
+           <div class ="algo-choise">
+            <label class="radiocontainer">
+               Algo-1 
+               <input type="radio" name="algo" value="Algo-1">
+               <span class="checkmark"></span>
+            </label>
+
+            <label class="radiocontainer">
+                Algo-2
+                <input type="radio" name="algo" value="Algo-2">
+                <span class="checkmark"></span>
+             </label>
+
+             <label class="radiocontainer">
+                Algo-3
+                <input type="radio" name="algo" value="Algo-3">
+                <span class="checkmark"></span>
+             </label>
+
+           </div>
+
+          <div class="check-holder">
+            <button class="check-btn" type="submit">Check</button>
+          </div> 
+            </form>
+         </div>
+<!-- form section end  -->
+    </div>
+
+    <div class="footer">
+        <p>copyright&copy;2025 Developed by <b>Dr. Faruk Kazi</b></p>
+    </div>
+</div>
+<!-- main content part end  -->
+
+</section>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Correct Bootstrap JS Link -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-ho+j7jyWK8fNQe+A12eHLtxlkO8z1dUGz2fBzeJhKujw9qS13+hNT5PfHkPflvF5" 
+          crossorigin="anonymous"></script>
+
+  <!-- Correct Django Static JS Link -->
+  <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html> 
